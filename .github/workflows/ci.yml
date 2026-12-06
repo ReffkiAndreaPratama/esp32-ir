@@ -25,5 +25,5 @@ jobs:
       - name: Compile sketch
         run: |
           mkdir -p esp32_ir
-          cp esp32-ir/esp32_ir.ino esp32_ir/esp32_ir.ino
+          cp esp32_ir.ino esp32_ir/esp32_ir.ino
           arduino-cli compile --fqbn esp32:esp32:esp32 esp32_ir
