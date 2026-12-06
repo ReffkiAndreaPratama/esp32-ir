@@ -1,45 +1,51 @@
 # ESP32 IR Universal
 
-Mengubah ESP32 menjadi "remote universal": **pelajari** kode dari remote apa pun
-(AC, TV, kipas), lalu **kirim ulang** dari HP - atau hubungkan ke IOT Hub sehingga
-lampu/kipas bisa dikontrol lewat dashboard.
+Turn an ESP32 into a **universal remote**: **learn** a code from any remote
+(AC, TV, fan), then **replay** it from your phone - or wire it into IOT Hub so
+lights and fans can be controlled from the dashboard.
+
+![Platform: ESP32](https://img.shields.io/badge/platform-ESP32-E7352C)
+![Arduino: IRremote 4.x](https://img.shields.io/badge/libraries-IRremote%204.x-00979D)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+Bahasa Indonesia: [README.id.md](README.id.md)
 
 ## Hardware
 
-| Bagian | Contoh |
+| Part | Example |
 | --- | --- |
 | MCU | ESP32 dev module |
-| Receiver IR | VS1838 / TSOP1838 (3 kaki) |
-| LED IR | LED infra merah 940 nm + resistor 100–330 ohm |
+| IR receiver | VS1838 / TSOP1838 (3 pins) |
+| IR LED | 940 nm infrared LED + 100-330 ohm resistor |
 
 Wiring:
 
-| Komponen | ESP32 |
+| Component | ESP32 |
 | --- | --- |
 | Receiver OUT | GPIO 15 |
 | Receiver VCC / GND | 3V3 / GND |
-| LED IR anoda (+) | GPIO 4 (lewat resistor) |
-| LED IR katoda (−) | GND |
+| IR LED anode (+) | GPIO 4 (through resistor) |
+| IR LED cathode (-) | GND |
 
 ## Setup
 
-1. Pasang library **IRremote** (versi 4.x) di Library Manager.
-2. Sesuaikan `WIFI_SSID` / `WIFI_PASS` di `esp32_ir.ino`.
-3. Flash, lalu buka IP ESP32 dari HP/PC.
+1. Install the **IRremote** library (4.x) from Library Manager.
+2. Set `WIFI_SSID` / `WIFI_PASS` in `esp32_ir.ino`.
+3. Flash, then open the ESP32 IP from your phone/PC.
 
-## Cara pakai
+## Usage
 
-| Aksi | Endpoint |
+| Action | Endpoint |
 | --- | --- |
-| Lihat kode terakhir | `GET /api/ir/learn` |
-| Kirim ulang kode terakhir | `GET /api/ir/send` |
-| Kirim NEC langsung | `GET /api/ir/nec?addr=4&cmd=8` |
+| Show last learned code | `GET /api/ir/learn` |
+| Replay last learned code | `GET /api/ir/send` |
+| Send raw NEC | `GET /api/ir/nec?addr=4&cmd=8` |
 
-Halaman web di `http://IP-ESP32/` menampilkan kode terakhir dan tombol kirim ulang.
+The web page at `http://ESP32-IP/` shows the last code and a replay button.
 
-## Integrasi IOT Hub
+## IOT Hub integration
 
-Di `iot-hub/config/hub.json` arahkan URL perangkat ke ESP32, mis.:
+Point the device URL in `iot-hub/config/hub.json` at the ESP32, e.g.:
 
 ```json
 "ac-kamar": {
@@ -49,12 +55,12 @@ Di `iot-hub/config/hub.json` arahkan URL perangkat ke ESP32, mis.:
 }
 ```
 
-Untuk perintah yang lebih kompleks (raw hasil belajar), cukup `GET /api/ir/send`
-setelah kode dipelajari satu kali dari remote asli.
+For more complex commands (raw learned data), just `GET /api/ir/send` after
+learning the code once from the original remote.
 
-## Batasan
+## Limitations
 
-- Firmware belum dikompilasi/diuji di perangkat oleh saya (tidak ada ESP32 fisik).
-- Jangkauan LED IR terbatas (beberapa meter dengan sudut sempit) - tambah transistor bila perlu daya lebih.
-- Kode yang dipelajari hanya tersimpan di memori ESP32 (hilang saat restart) - kirim ulang saat butuh, atau kembangkan penyimpanan NVS.
-- Beberapa remote memakai protokol non-standar; raw replay tetap bekerja karena dikirim ulang persis.
+- Firmware has not been compiled/tested on a physical device (no ESP32 hardware available).
+- IR LED range is limited (a few meters at a narrow angle) - add a transistor for more power.
+- Learned codes live in ESP32 memory only (lost on restart) - replay when needed, or extend with NVS storage.
+- Some remotes use non-standard protocols; raw replay still works because it resends the exact timings.
