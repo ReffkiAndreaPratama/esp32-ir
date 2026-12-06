@@ -24,6 +24,8 @@ Wiring:
 ## Setup
 
 1. Pasang library **IRremote** (versi 4.x) di Library Manager.
+   Diuji dengan IRremote **4.3.1** dan ESP32 core **2.0.17** - versi lebih baru
+   mengubah API timer IR dan bisa gagal kompilasi.
 2. Sesuaikan `WIFI_SSID` / `WIFI_PASS` di `esp32_ir.ino`.
 3. Flash, lalu buka IP ESP32 dari HP/PC.
 

@@ -30,6 +30,8 @@ Wiring:
 ## Setup
 
 1. Install the **IRremote** library (4.x) from Library Manager.
+   Tested with IRremote **4.3.1** and ESP32 core **2.0.17** - newer versions
+   changed the IR timer API and may not compile.
 2. Set `WIFI_SSID` / `WIFI_PASS` in `esp32_ir.ino`.
 3. Flash, then open the ESP32 IP from your phone/PC.
 

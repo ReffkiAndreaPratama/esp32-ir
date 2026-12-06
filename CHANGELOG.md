@@ -4,6 +4,13 @@ All notable changes to ESP32 IR Universal are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project uses [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-06
+
+### Fixed
+
+- CI compile workflow: correct sketch path, pin IRremote 4.3.1 and ESP32 core
+  2.0.17 (newer releases changed the IR timer API and broke the build).
+
 ## 1.0.0 - 2026-12-06
 
 First public release.
